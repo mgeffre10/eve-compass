@@ -1,0 +1,108 @@
+/* The card itself */
+.profileSidebar {
+	width: 520px;                   /* 256px portrait + 22px gap + ~200px for Corp/Alliance + padding */
+	max-width: 100%;                /* never wider than a narrow screen */
+	padding: 22px;
+	background-color: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 12px;
+}
+
+/* Two columns: portrait + name on the left, details on the right */
+.profileHeader {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr); /* left column as wide as the portrait, right gets the rest */
+	gap: 22px;
+}
+
+/* ---------- Left column ---------- */
+
+.leftSideHeader {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 6px;
+}
+
+/* The portrait, at its native 256x256 size (EVE's px256x256 image) */
+.leftSideHeader img {
+	width: 256px;
+	height: 256px;
+	object-fit: cover;
+	border: 1px solid var(--color-border-strong);
+	border-radius: 8px;
+	background-color: var(--color-surface-inset);
+}
+
+.characterName {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	margin-top: 8px;
+}
+
+.characterName h1 {
+	font-size: 18px;
+	font-weight: 600;
+	color: var(--color-text);
+}
+
+/* "Security Status: 2.4" */
+.leftSideHeader > span {
+	font-size: 13px;
+	color: var(--color-text-muted);
+}
+
+/* ---------- Right column: Corp / Alliance ---------- */
+
+.rightSideHeader {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-width: 0;                   /* lets long names shrink instead of widening the card */
+}
+
+.affiliationBadges {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+}
+
+/* Each badge: small uppercase label on top, then icon + name side by side.
+   These rules reach into AffiliationBadge's own elements. */
+.affiliationBadges > div {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr); /* minmax(0, …) lets the name column shrink so the ellipsis works */
+	align-items: center;
+	column-gap: 12px;
+	row-gap: 6px;
+	width: auto;
+	text-align: left;
+}
+
+.affiliationBadges h3 {
+	grid-column: 1 / -1;            /* the label spans both columns */
+	font-size: 11px;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--color-text-muted);
+}
+
+.affiliationBadges img {
+	width: 36px;
+	height: 36px;
+	padding: 3px;
+	border: 1px solid var(--color-border-strong);
+	border-radius: 8px;
+	background-color: var(--color-surface-inset);
+}
+
+.affiliationBadges p {
+	font-size: 15px;
+	color: var(--color-text);
+	overflow: hidden;
+	text-overflow: ellipsis;        /* "Very Long Corporation Na…" instead of wrapping */
+	white-space: nowrap;
+}

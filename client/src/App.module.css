@@ -8,8 +8,10 @@
 }
 
 .appContainer {
-	width: 100vw;
-	height: 100vh;
+	display: flex;
+	flex-direction: column; /* stack header, tabs and body top to bottom */
+	width: 100%;
+	min-height: 100vh;      /* at least the full screen, but can grow taller and scroll */
 }
 
 .loginPage {

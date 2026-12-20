@@ -19,3 +19,9 @@ export type UniverseNameResponse = {
 }
 
 export type PageType = 'overview' | 'skills' | 'industry' | 'fittings' | 'assets' | 'wallet' | 'contracts' | 'market' | 'mail';
+
+// Props every page component receives from ApplicationBody.
+// Keep this small: pages should fetch their own data.
+export type PageProps = {
+	me: Me;
+};

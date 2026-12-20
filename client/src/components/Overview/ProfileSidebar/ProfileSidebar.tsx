@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react';
 
-import { Me, UniverseNameResponse } from '../../types';
+import { Me, UniverseNameResponse } from '../../../types';
 import styles from './ProfileSidebar.module.css'
-import LoadingDiv from '../LoadingDiv/LoadingDiv';
-import AffiliationBadge from '../AffiliationBadge/AffiliationBadge';
-import usePortrait from '../../hooks/usePortrait';
-import useOnlineStatus from '../../hooks/useOnlineStatus';
-import useCharacterInfo from '../../hooks/useCharacterInfo';
-import OnlineIndicator from '../OnlineIndicator/OnlineIndicator';
-import { getAllianceIcon, getCorporationIcon } from '../../utils/eveImages';
+import LoadingDiv from '../../LoadingDiv/LoadingDiv';
+import AffiliationBadge from '../../AffiliationBadge/AffiliationBadge';
+import usePortrait from '../../../hooks/usePortrait';
+import useOnlineStatus from '../../../hooks/useOnlineStatus';
+import useCharacterInfo from '../../../hooks/useCharacterInfo';
+import OnlineIndicator from '../../OnlineIndicator/OnlineIndicator';
+import { getAllianceIcon, getCorporationIcon } from '../../../utils/eveImages';
 
 
 type ProfileSidebarProps = {

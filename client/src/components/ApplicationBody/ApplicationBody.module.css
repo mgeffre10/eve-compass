@@ -1,0 +1,5 @@
+/* The area under the tab bar where each page's content goes */
+.applicationBody {
+	flex: 1;              /* take up all the height left over after the header and tabs */
+	padding: 28px 36px;   /* space around the cards; 36px lines up with the header's edges */
+}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Me, PageType } from './types';
 import styles from "./App.module.css";
-import ProfileSidebar from "./components/ProfileSidebar/ProfileSidebar";
+import ApplicationBody from "./components/ApplicationBody/ApplicationBody";
 import ApplicationHeader from "./components/ApplicationHeader/ApplicationHeader";
 import ApplicationNavigation from "./components/ApplicationNavigation/ApplicationNavigation";
 
@@ -63,6 +63,7 @@ function App() {
 		<div className={styles.appContainer}>
 			<ApplicationHeader characterName={me.characterName} onLogout={onLogout} />
 			<ApplicationNavigation currentPage={currentPage} onPageChange={onPageChange} />
+			<ApplicationBody currentPage={currentPage} me={me} />
 		</div>
     </div>
   );
